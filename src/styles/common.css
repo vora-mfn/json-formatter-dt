@@ -1,0 +1,236 @@
+/* Shared Component Styles */
+
+/* Container for all tool components */
+.tool-container {
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin: var(--space-lg) 0;
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-container h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-md);
+  color: var(--text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tool-container h3 {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-sm);
+  color: var(--text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Button styles */
+.tool-button {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--text-inverse);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-sans);
+  transition: all var(--transition-base);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.tool-button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.tool-button:active {
+  transform: translateY(0);
+}
+
+.tool-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.tool-button-secondary {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.tool-button-secondary:hover {
+  background: var(--gray-50);
+}
+
+.tool-button-danger {
+  background: var(--error);
+  border-color: var(--error);
+}
+
+.tool-button-danger:hover {
+  background: #dc2626;
+}
+
+/* Button group */
+.tool-button-group {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin: var(--space-md) 0;
+}
+
+/* Input fields */
+.tool-input {
+  padding: var(--space-sm);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-sans);
+  width: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+}
+
+.tool-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.1);
+}
+
+.tool-input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Textarea */
+.tool-textarea {
+  padding: var(--space-sm);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-family: var(--font-mono);
+  width: 100%;
+  min-height: 200px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast);
+  resize: vertical;
+  line-height: var(--line-height-normal);
+}
+
+.tool-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.1);
+}
+
+/* Code block */
+.tool-code {
+  font-family: var(--font-mono);
+  background: var(--bg-tertiary);
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  overflow: auto;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--text-primary);
+  max-height: 500px;
+  border: 1px solid var(--border-light);
+}
+
+.tool-code pre {
+  margin: 0;
+  white-space: pre;
+}
+
+/* Status messages */
+.tool-message {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  margin: var(--space-md) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.tool-message-success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid var(--success);
+}
+
+.tool-message-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid var(--error);
+}
+
+.tool-message-warning {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid var(--warning);
+}
+
+.tool-message-info {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid var(--info);
+}
+
+/* Labels */
+.tool-label {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-primary);
+}
+
+/* Section divider */
+.tool-divider {
+  height: 1px;
+  background: var(--border-light);
+  margin: var(--space-lg) 0;
+  border: none;
+}
+
+/* Utility classes */
+.tool-flex {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.tool-flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.tool-grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.tool-text-sm {
+  font-size: var(--font-size-sm);
+}
+
+.tool-text-xs {
+  font-size: var(--font-size-xs);
+}
+
+.tool-font-mono {
+  font-family: var(--font-mono);
+}
+
+.tool-mt-0 { margin-top: 0; }
+.tool-mb-0 { margin-bottom: 0; }

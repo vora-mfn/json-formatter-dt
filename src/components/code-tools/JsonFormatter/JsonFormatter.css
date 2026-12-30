@@ -1,0 +1,186 @@
+/* JSON Formatter Component Styles */
+
+.json-formatter-container {
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin: var(--space-lg) 0;
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  box-shadow: var(--shadow-sm);
+  max-width: 900px;
+}
+
+.json-formatter-container h2 {
+  margin-top: 0;
+  margin-bottom: var(--space-lg);
+  color: var(--text-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Sections */
+.json-section {
+  margin-bottom: var(--space-lg);
+}
+
+.json-section:last-child {
+  margin-bottom: 0;
+}
+
+/* JSON Output */
+.json-output {
+  position: relative;
+}
+
+.json-output .tool-code {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  overflow: auto;
+  max-height: 500px;
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+/* Syntax Highlighting */
+.json-key {
+  color: var(--syntax-key);
+  font-weight: var(--font-weight-medium);
+}
+
+.json-string {
+  color: var(--syntax-string);
+}
+
+.json-number {
+  color: var(--syntax-number);
+}
+
+.json-boolean {
+  color: var(--syntax-boolean);
+  font-weight: var(--font-weight-semibold);
+}
+
+.json-null {
+  color: var(--syntax-null);
+  font-style: italic;
+}
+
+/* Line Numbers (optional feature) */
+.show-line-numbers {
+  counter-reset: line;
+  padding-left: var(--space-xl);
+}
+
+.show-line-numbers::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: var(--space-lg);
+  margin-left: calc(var(--space-xl) * -1);
+  margin-right: var(--space-sm);
+  text-align: right;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+/* Theme: Dark */
+.theme-dark .json-formatter-container {
+  background: var(--gray-800);
+  border-color: var(--gray-700);
+  color: var(--gray-100);
+}
+
+.theme-dark .json-formatter-container h2 {
+  color: var(--gray-100);
+}
+
+.theme-dark .tool-textarea {
+  background: var(--gray-900);
+  color: var(--gray-100);
+  border-color: var(--gray-700);
+}
+
+.theme-dark .tool-code {
+  background: var(--gray-900);
+  color: var(--gray-100);
+  border-color: var(--gray-700);
+}
+
+.theme-dark .json-key {
+  color: #60a5fa;
+}
+
+.theme-dark .json-string {
+  color: #34d399;
+}
+
+.theme-dark .json-number {
+  color: #fbbf24;
+}
+
+.theme-dark .json-boolean {
+  color: #f87171;
+}
+
+.theme-dark .json-null {
+  color: #9ca3af;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .json-formatter-container {
+    padding: var(--space-md);
+    margin: var(--space-md) 0;
+  }
+
+  .json-formatter-container h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .tool-button-group {
+    flex-direction: column;
+  }
+
+  .tool-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tool-message {
+  animation: fadeIn var(--transition-base);
+}
+
+/* Focus states for accessibility */
+.json-formatter-container textarea:focus,
+.json-formatter-container button:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .tool-button-group {
+    display: none;
+  }
+
+  .json-formatter-container {
+    border: 1px solid var(--border-light);
+    box-shadow: none;
+  }
+}
