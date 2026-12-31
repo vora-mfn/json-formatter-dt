@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Developer Tools - Web Components</title>
+    <title>JSON Formatter - VORA</title>
     <style>
       body {
         font-family: system-ui, -apple-system, sans-serif;
@@ -49,7 +49,10 @@
           display: none;
         }
         .ad-banner {
-          display: none;
+          width: auto;
+          min-height: 0;
+          margin-top: 1rem;
+          position: static;
         }
         .page-container {
           display: block;
@@ -65,59 +68,64 @@
         font-size: 1.25rem;
         margin-bottom: 2rem;
       }
-      .demo-section {
-        background: white;
-        padding: 2rem;
-        border-radius: 12px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        margin-bottom: 2rem;
+      json-formatter {
+        display: block;
       }
-      .demo-section h2 {
-        margin-top: 0;
-        color: #374151;
-      }
-      .demo-section p {
-        color: #6b7280;
-        line-height: 1.6;
-      }
-      code {
-        background: #f3f4f6;
-        padding: 0.2rem 0.4rem;
-        border-radius: 4px;
-        font-family: 'Monaco', monospace;
-        font-size: 0.9em;
-      }
-      .examples {
-        display: grid;
-        gap: 1rem;
-        margin-top: 1rem;
-      }
-      .example-card {
-        border: 1px solid #e5e7eb;
-        border-radius: 8px;
-        padding: 1rem;
-        background: #fafbfc;
-      }
-      .example-card h3 {
-        margin-top: 0;
-        font-size: 1rem;
-        color: #374151;
+
+      /* Desktop: the whole page fits in the viewport, no page scroll */
+      @media (min-width: 1025px) {
+        html,
+        body {
+          height: 100%;
+          overflow: hidden;
+        }
+        body {
+          box-sizing: border-box;
+          display: flex;
+          flex-direction: column;
+          padding: 1rem 2rem;
+        }
+        .page-container {
+          flex: 1;
+          min-height: 0;
+          width: 100%;
+          box-sizing: border-box;
+          align-items: stretch;
+        }
+        .main-content {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+        }
+        h1 {
+          font-size: 1.75rem;
+          margin: 0 0 0.25rem;
+        }
+        .subtitle {
+          font-size: 1rem;
+          margin: 0 0 1rem;
+        }
+        json-formatter {
+          flex: 1;
+          min-height: 0;
+        }
+        json-formatter .json-formatter-container {
+          margin: 0;
+        }
+        .ad-banner {
+          min-height: 0;
+          height: 600px;
+          max-height: 100%;
+          align-self: flex-start;
+          top: 0;
+        }
       }
     </style>
   </head>
   <body>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3561530614409369"
      crossorigin="anonymous"></script>
-<!-- right-adsense -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-3561530614409369"
-     data-ad-slot="3355197701"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script>
+
     <div class="page-container">
       <!-- Left sidebar - Reserved for navigation menu -->
       <aside class="nav-sidebar">
@@ -126,74 +134,25 @@
 
       <!-- Main content area -->
       <main class="main-content">
-    <h1>Developer Tools Suite</h1>
-    <p class="subtitle">Powerful web components for developers - built with React, usable anywhere</p>
+    <h1>JSON Formatter - VORA DTS</h1>
+    <p class="subtitle">JSON Formatter tool with samples</p>
 
-    <div class="demo-section">
-      <h2>JSON Formatter & Validator</h2>
-      <p>
-        Format, validate, and minify JSON with syntax highlighting.
-        Try pasting some JSON below or use the examples!
-      </p>
-
-      <!-- JSON Formatter Web Component -->
-      <json-formatter></json-formatter>
-    </div>
-
-    <div class="demo-section">
-      <h2>Usage Examples</h2>
-      <p>Use these web components in any HTML page, framework, or application:</p>
-
-      <div class="examples">
-        <div class="example-card">
-          <h3>Basic Usage</h3>
-          <code>&lt;json-formatter&gt;&lt;/json-formatter&gt;</code>
-        </div>
-
-        <div class="example-card">
-          <h3>With Initial Code</h3>
-          <code>&lt;json-formatter code='{"name":"John","age":30}'&gt;&lt;/json-formatter&gt;</code>
-        </div>
-
-        <div class="example-card">
-          <h3>Dark Theme</h3>
-          <code>&lt;json-formatter theme="dark"&gt;&lt;/json-formatter&gt;</code>
-        </div>
-
-        <div class="example-card">
-          <h3>With Line Numbers</h3>
-          <code>&lt;json-formatter showLineNumbers="true"&gt;&lt;/json-formatter&gt;</code>
-        </div>
-      </div>
-    </div>
-
-    <div class="demo-section">
-      <h2>Sample JSON for Testing</h2>
-      <p>Copy and paste these examples into the formatter above:</p>
-
-      <div class="examples">
-        <div class="example-card">
-          <h3>Simple Object</h3>
-          <pre><code>{"name":"Developer","active":true}</code></pre>
-        </div>
-
-        <div class="example-card">
-          <h3>Nested Structure</h3>
-          <pre><code>{"user":{"id":1,"name":"Alice"}}</code></pre>
-        </div>
-
-        <div class="example-card">
-          <h3>Array of Objects</h3>
-          <pre><code>[{"id":1,"name":"Item 1"},{"id":2,"name":"Item 2"}]</code></pre>
-        </div>
-      </div>
-    </div>
+    <!-- JSON Formatter Web Component -->
+    <json-formatter></json-formatter>
       </main>
 
       <!-- Right sidebar - AdSense banner -->
       <aside class="ad-banner">
-        <!-- Insert your AdSense code here -->
-        AdSense<br>160x600
+        <!-- right-adsense -->
+        <ins class="adsbygoogle"
+             style="display:block;width:100%"
+             data-ad-client="ca-pub-3561530614409369"
+             data-ad-slot="3355197701"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
       </aside>
     </div>
 

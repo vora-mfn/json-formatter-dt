@@ -8,12 +8,16 @@
   font-family: var(--font-sans);
   background: var(--bg-primary);
   box-shadow: var(--shadow-sm);
-  max-width: 900px;
+  max-width: 1200px;
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .json-formatter-container h2 {
   margin-top: 0;
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
   color: var(--text-primary);
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-semibold);
@@ -28,9 +32,84 @@
   margin-bottom: 0;
 }
 
+/* Examples row */
+.json-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.json-examples-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  margin-right: var(--space-xs);
+}
+
+.json-example-button {
+  padding: 2px var(--space-sm);
+  font-size: var(--font-size-xs);
+}
+
+/* Toolbar: buttons on the left, validation status on the right */
+.json-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.json-toolbar .tool-message {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Input / output panes */
+.json-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  flex: 1;
+  min-height: 0;
+}
+
+.json-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-bottom: 0;
+}
+
+.json-pane .tool-textarea {
+  flex: 1;
+  min-height: 200px;
+  resize: none;
+  box-sizing: border-box;
+}
+
 /* JSON Output */
 .json-output {
   position: relative;
+  flex: 1;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.json-output-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-md);
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-sm);
 }
 
 .json-output .tool-code {
@@ -39,7 +118,11 @@
   border-radius: var(--radius-sm);
   padding: var(--space-md);
   overflow: auto;
-  max-height: 500px;
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  box-sizing: border-box;
   font-size: var(--font-size-sm);
   line-height: 1.6;
 }
@@ -140,13 +223,24 @@
     font-size: var(--font-size-xl);
   }
 
+  .json-workspace {
+    grid-template-columns: 1fr;
+  }
+
   .tool-button-group {
     flex-direction: column;
   }
 
-  .tool-button {
+  .tool-button-group .tool-button {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* Below desktop width, stack the panes */
+@media (max-width: 900px) {
+  .json-workspace {
+    grid-template-columns: 1fr;
   }
 }
 

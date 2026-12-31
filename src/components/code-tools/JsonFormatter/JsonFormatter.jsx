@@ -4,6 +4,16 @@ import '../../../styles/variables.css'
 import '../../../styles/common.css'
 import './JsonFormatter.css'
 
+// Ready-made samples to try the formatter/validator without typing.
+const EXAMPLES = [
+  { label: 'Simple object', value: '{"name":"Developer","active":true}' },
+  { label: 'Nested', value: '{"user":{"id":1,"name":"Alice","roles":["admin","dev"],"address":{"city":"Berlin","zip":"10115"}}}' },
+  { label: 'Array of objects', value: '[{"id":1,"name":"Item 1","price":9.99},{"id":2,"name":"Item 2","price":19.5,"tags":null}]' },
+  { label: "Single quotes (converted)", value: "{'name': 'Bob', 'tags': ['a', 'b'], 'ok': true}" },
+  { label: 'Invalid: trailing comma', value: '{"name": "Alice", "age": 30,}' },
+  { label: 'Invalid: missing quotes', value: '{name: "Alice", "age": 30}' }
+]
+
 function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, readOnly = false }) {
   console.log('JsonFormatter rendering with props:', { code, theme, showLineNumbers, readOnly })
   const [input, setInput] = useState(code)
@@ -75,6 +85,12 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
     setIsValid(null)
   }
 
+  // Load a sample into the input
+  const handleExample = (value) => {
+    setInput(value)
+    setOutput('')
+  }
+
   // Copy to clipboard
   const handleCopy = async () => {
     const textToCopy = output || input
@@ -118,79 +134,98 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
     <div className={clsx('json-formatter-container', `theme-${theme}`)}>
       <h2>JSON Formatter & Validator</h2>
 
-      {/* Input Section */}
-      <div className="json-section">
-        <label className="tool-label" htmlFor="json-input">
-          Input JSON
-        </label>
-        <textarea
-          id="json-input"
-          className="tool-textarea"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onInput={(e) => setInput(e.target.value)}
-          placeholder='Enter JSON here... e.g. {"name": "value", "items": [1, 2, 3]}'
-          readOnly={readOnly}
-          spellCheck="false"
-        />
-      </div>
-
-      {/* Action Buttons */}
-      <div className="tool-button-group">
-        <button
-          className="tool-button"
-          onClick={handleFormat}
-          disabled={!input.trim() || !isValid}
-        >
-          ✨ Format
-        </button>
-        <button
-          className="tool-button"
-          onClick={handleMinify}
-          disabled={!input.trim() || !isValid}
-        >
-          🗜️ Minify
-        </button>
-        <button
-          className="tool-button tool-button-secondary"
-          onClick={handleClear}
-          disabled={!input.trim()}
-        >
-          🗑️ Clear
-        </button>
-        <button
-          className="tool-button tool-button-secondary"
-          onClick={handleCopy}
-          disabled={!input.trim()}
-        >
-          {copied ? '✓ Copied!' : '📋 Copy'}
-        </button>
-      </div>
-
-      {/* Status Message */}
-      {isValid === true && (
-        <div className="tool-message tool-message-success">
-          ✓ Valid JSON
-        </div>
-      )}
-      {isValid === false && error && (
-        <div className="tool-message tool-message-error">
-          ✗ Error: {error}
+      {/* Examples */}
+      {!readOnly && (
+        <div className="json-examples">
+          <span className="json-examples-label">Examples:</span>
+          {EXAMPLES.map((example) => (
+            <button
+              key={example.label}
+              type="button"
+              className="tool-button tool-button-secondary json-example-button"
+              onClick={() => handleExample(example.value)}
+            >
+              {example.label}
+            </button>
+          ))}
         </div>
       )}
 
-      {/* Output Section */}
-      {output && isValid && (
-        <div className="json-section">
+      {/* Action Buttons + status */}
+      <div className="json-toolbar">
+        <div className="tool-button-group">
+          <button
+            className="tool-button"
+            onClick={handleFormat}
+            disabled={!input.trim() || !isValid}
+          >
+            ✨ Format
+          </button>
+          <button
+            className="tool-button"
+            onClick={handleMinify}
+            disabled={!input.trim() || !isValid}
+          >
+            🗜️ Minify
+          </button>
+          <button
+            className="tool-button tool-button-secondary"
+            onClick={handleClear}
+            disabled={!input.trim()}
+          >
+            🗑️ Clear
+          </button>
+          <button
+            className="tool-button tool-button-secondary"
+            onClick={handleCopy}
+            disabled={!input.trim()}
+          >
+            {copied ? '✓ Copied!' : '📋 Copy'}
+          </button>
+        </div>
+
+        {isValid === true && (
+          <div className="tool-message tool-message-success">✓ Valid JSON</div>
+        )}
+        {isValid === false && error && (
+          <div className="tool-message tool-message-error">✗ Error: {error}</div>
+        )}
+      </div>
+
+      {/* Input / Output side by side on desktop */}
+      <div className="json-workspace">
+        <div className="json-section json-pane">
+          <label className="tool-label" htmlFor="json-input">
+            Input JSON
+          </label>
+          <textarea
+            id="json-input"
+            className="tool-textarea"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onInput={(e) => setInput(e.target.value)}
+            placeholder='Enter JSON here... e.g. {"name": "value", "items": [1, 2, 3]}'
+            readOnly={readOnly}
+            spellCheck="false"
+          />
+        </div>
+
+        <div className="json-section json-pane">
           <label className="tool-label">Formatted Output</label>
           <div className="json-output">
-            <pre
-              className={clsx('tool-code', { 'show-line-numbers': showLineNumbers })}
-              dangerouslySetInnerHTML={{ __html: highlightJson(output) }}
-            />
+            {output && isValid ? (
+              <pre
+                className={clsx('tool-code', { 'show-line-numbers': showLineNumbers })}
+                dangerouslySetInnerHTML={{ __html: highlightJson(output) }}
+              />
+            ) : (
+              <div className="json-output-empty">
+                Click Format or Minify to see the result here.
+              </div>
+            )}
           </div>
         </div>
-      )}
+      </div>
     </div>
   )
 }
