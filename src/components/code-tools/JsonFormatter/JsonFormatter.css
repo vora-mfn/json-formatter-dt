@@ -47,9 +47,23 @@
   margin-right: var(--space-xs);
 }
 
-.json-example-button {
+.json-example-button,
+.json-copy-button {
   padding: 2px var(--space-sm);
   font-size: var(--font-size-xs);
+}
+
+/* Pane title on the left, its copy button on the right */
+.json-pane-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+.json-pane-header .tool-label {
+  margin-bottom: 0;
 }
 
 /* Toolbar: buttons on the left, validation status on the right */
@@ -123,8 +137,21 @@
   max-height: none;
   margin: 0;
   box-sizing: border-box;
+  /* Wrap long lines (e.g. minified JSON) instead of scrolling sideways */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   font-size: var(--font-size-sm);
   line-height: 1.6;
+}
+
+.json-output .json-output-stale {
+  flex: none;
+  margin: 0 0 var(--space-sm);
+}
+
+/* Outdated output stays readable but visibly secondary */
+.json-output .json-output-dimmed {
+  opacity: 0.55;
 }
 
 /* Syntax Highlighting */
@@ -169,47 +196,92 @@
   user-select: none;
 }
 
-/* Theme: Dark */
-.theme-dark .json-formatter-container {
-  background: var(--gray-800);
-  border-color: var(--gray-700);
-  color: var(--gray-100);
+/* Theme: Dark (VS Code Dark+ inspired)
+   The theme class lives on the container itself, so we override the design
+   tokens here and let every shared .tool-* class pick them up. */
+.json-formatter-container.theme-dark {
+  --primary: #0f766e;
+  --primary-hover: #138a80;
+  --accent: #4ec9b0;
+  --bg-primary: #252526;
+  --bg-tertiary: #1e1e1e;
+  --text-primary: #d4d4d4;
+  --text-secondary: #9d9d9d;
+  --text-inverse: #ffffff;
+  --border-light: #333333;
+  --border-medium: #3c3c3c;
+  --disabled-bg: #333333;
+  --disabled-text: #6b6b6b;
+  --syntax-key: #9cdcfe;
+  --syntax-string: #ce9178;
+  --syntax-number: #b5cea8;
+  --syntax-boolean: #569cd6;
+  --syntax-null: #c586c0;
+
+  background: var(--bg-primary);
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
-.theme-dark .json-formatter-container h2 {
-  color: var(--gray-100);
-}
-
-.theme-dark .tool-textarea {
-  background: var(--gray-900);
-  color: var(--gray-100);
-  border-color: var(--gray-700);
-}
-
+.theme-dark .tool-textarea,
 .theme-dark .tool-code {
-  background: var(--gray-900);
-  color: var(--gray-100);
-  border-color: var(--gray-700);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border-light);
+  caret-color: var(--accent);
 }
 
-.theme-dark .json-key {
-  color: #60a5fa;
+.theme-dark .tool-textarea::placeholder {
+  color: var(--text-secondary);
 }
 
-.theme-dark .json-string {
-  color: #34d399;
+.theme-dark .tool-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(78, 201, 176, 0.18);
 }
 
-.theme-dark .json-number {
-  color: #fbbf24;
+.theme-dark .tool-button-secondary {
+  color: var(--accent);
+  border-color: #3f6f67;
 }
 
-.theme-dark .json-boolean {
-  color: #f87171;
+.theme-dark .tool-button-secondary:hover {
+  background: rgba(78, 201, 176, 0.1);
 }
 
-.theme-dark .json-null {
-  color: #9ca3af;
+.theme-dark .tool-button-secondary:disabled,
+.theme-dark .tool-button-secondary:disabled:hover {
+  background: transparent;
+  color: var(--disabled-text);
+  border-color: var(--disabled-bg);
+}
+
+.theme-dark .tool-message-success {
+  background: rgba(78, 201, 176, 0.12);
+  color: var(--accent);
+  border-color: #2f7d6d;
+}
+
+.theme-dark .tool-message-warning {
+  background: rgba(245, 158, 11, 0.12);
+  color: #e5b567;
+  border-color: #8a6a2b;
+}
+
+.theme-dark .tool-message-error {
+  background: rgba(244, 135, 113, 0.12);
+  color: #f48771;
+  border-color: #a1442f;
+}
+
+.theme-dark .json-output-empty {
+  border-color: var(--border-medium);
+}
+
+.json-formatter-container.theme-dark textarea:focus,
+.json-formatter-container.theme-dark button:focus {
+  outline-color: var(--accent);
 }
 
 /* Responsive Design */

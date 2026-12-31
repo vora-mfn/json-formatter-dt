@@ -3,14 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>JSON Formatter - Free and Safe Formatter Tool</title>
     <style>
+      :root {
+        --page-bg: #f4f1ea;
+        --page-text: #1c1f26;
+        --page-muted: #5f5d54;
+      }
       body {
-        font-family: system-ui, -apple-system, sans-serif;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
         margin: 0 auto;
         padding: 2rem;
-        background: #f9fafb;
-        color: #111827;
+        background: var(--page-bg);
+        color: var(--page-text);
       }
       .page-container {
         display: flex;
@@ -31,13 +37,13 @@
       .ad-banner {
         width: 160px;
         min-height: 600px;
-        background: #e5e7eb;
-        border: 2px dashed #9ca3af;
+        background: #ebe7dd;
+        border: 2px dashed #cdc7b6;
         border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #6b7280;
+        color: #8a8576;
         font-size: 14px;
         text-align: center;
         padding: 1rem;
@@ -59,17 +65,22 @@
         }
       }
       h1 {
-        color: #646cff;
-        font-size: 2.5rem;
-        margin-bottom: 0.5rem;
+        color: var(--page-text);
+        font-size: 2rem;
+        letter-spacing: -0.01em;
+        margin: 0 0 0.5rem;
       }
       .subtitle {
-        color: #6b7280;
-        font-size: 1.25rem;
-        margin-bottom: 2rem;
+        color: var(--page-muted);
+        font-size: 1.05rem;
+        margin: 0 0 1.5rem;
       }
       json-formatter {
         display: block;
+      }
+      /* The page <h1> already names the tool; hide the component's own title here */
+      json-formatter .json-formatter-container > h2 {
+        display: none;
       }
 
       /* Desktop: the whole page fits in the viewport, no page scroll */
@@ -98,12 +109,12 @@
           min-height: 0;
         }
         h1 {
-          font-size: 1.75rem;
+          font-size: 1.6rem;
           margin: 0 0 0.25rem;
         }
         .subtitle {
-          font-size: 1rem;
-          margin: 0 0 1rem;
+          font-size: 0.95rem;
+          margin: 0 0 0.9rem;
         }
         json-formatter {
           flex: 1;
@@ -134,11 +145,11 @@
 
       <!-- Main content area -->
       <main class="main-content">
-    <h1>JSON Formatter - VORA DTS</h1>
-    <p class="subtitle">JSON Formatter tool with samples</p>
+    <h1>JSON Formatter &amp; Validator</h1>
+    <p class="subtitle">Free and safe online JSON formatter. It runs in your browser, so your data is never uploaded.</p>
 
     <!-- JSON Formatter Web Component -->
-    <json-formatter></json-formatter>
+    <json-formatter theme="dark"></json-formatter>
       </main>
 
       <!-- Right sidebar - AdSense banner -->

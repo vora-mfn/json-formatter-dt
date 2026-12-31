@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useMemo } from 'react'
 import clsx from 'clsx'
 import '../../../styles/variables.css'
 import '../../../styles/common.css'
@@ -14,92 +14,101 @@ const EXAMPLES = [
   { label: 'Invalid: missing quotes', value: '{name: "Alice", "age": 30}' }
 ]
 
+// Turn single-quoted strings into double-quoted ones without touching apostrophes
+// that live inside double-quoted strings (e.g. {"msg": "it's fine"}).
+function convertSingleQuotes(text) {
+  let out = ''
+  let quote = null // current string delimiter: '"', "'" or null
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (quote === null) {
+      if (ch === '"' || ch === "'") {
+        quote = ch
+        out += '"'
+      } else {
+        out += ch
+      }
+    } else if (ch === '\\') {
+      const next = text[i + 1] ?? ''
+      i++
+      // \' is only an escape in single-quoted strings; JSON has no such escape
+      out += quote === "'" && next === "'" ? "'" : ch + next
+    } else if (ch === quote) {
+      quote = null
+      out += '"'
+    } else if (quote === "'" && ch === '"') {
+      out += '\\"'
+    } else {
+      out += ch
+    }
+  }
+  return out
+}
+
+// Parse the input as JSON. Strict first; if that fails and the text has single
+// quotes, retry leniently and report that a conversion happened.
+function parseInput(text) {
+  if (!text.trim()) return { status: 'empty' }
+
+  try {
+    return { status: 'valid', value: JSON.parse(text), convertedQuotes: false }
+  } catch (err) {
+    if (text.includes("'")) {
+      try {
+        return { status: 'valid', value: JSON.parse(convertSingleQuotes(text)), convertedQuotes: true }
+      } catch {
+        // fall through: report the error for what the user actually typed
+      }
+    }
+    return { status: 'invalid', error: err.message }
+  }
+}
+
 function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, readOnly = false }) {
   console.log('JsonFormatter rendering with props:', { code, theme, showLineNumbers, readOnly })
   const [input, setInput] = useState(code)
-  const [output, setOutput] = useState('')
-  const [error, setError] = useState(null)
-  const [isValid, setIsValid] = useState(null)
-  const [copied, setCopied] = useState(false)
+  // The result remembers which input produced it, so we can flag it when it goes stale.
+  const [result, setResult] = useState(null) // { text, source } | null
+  const [copied, setCopied] = useState(null) // 'input' | 'output' | null
 
-  // Validate JSON in real-time
-  useEffect(() => {
-    if (!input.trim()) {
-      setError(null)
-      setIsValid(null)
-      setOutput('')
-      return
-    }
+  // Validate in real time; the input itself is never rewritten by Format/Minify
+  const parsed = useMemo(() => parseInput(input), [input])
+  const isValid = parsed.status === 'empty' ? null : parsed.status === 'valid'
+  const error = parsed.status === 'invalid' ? parsed.error : null
+  const output = result ? result.text : ''
+  const outputIsStale = Boolean(result) && result.source !== input
 
-    try {
-      // Convert single quotes to double quotes for more lenient parsing
-      const normalizedInput = input.replace(/'/g, '"')
-      JSON.parse(normalizedInput)
-      setIsValid(true)
-      setError(null)
-    } catch (err) {
-      setIsValid(false)
-      setError(err.message)
-    }
-  }, [input])
-
-  // Format JSON
+  // Format / Minify only write to the output panel
   const handleFormat = () => {
-    try {
-      // Convert single quotes to double quotes for more lenient parsing
-      const normalizedInput = input.replace(/'/g, '"')
-      const parsed = JSON.parse(normalizedInput)
-      const formatted = JSON.stringify(parsed, null, 2)
-      setOutput(formatted)
-      setInput(formatted)
-      setError(null)
-      setIsValid(true)
-    } catch (err) {
-      setError(err.message)
-      setIsValid(false)
-    }
+    if (parsed.status !== 'valid') return
+    setResult({ source: input, text: JSON.stringify(parsed.value, null, 2) })
   }
 
-  // Minify JSON
   const handleMinify = () => {
-    try {
-      // Convert single quotes to double quotes for more lenient parsing
-      const normalizedInput = input.replace(/'/g, '"')
-      const parsed = JSON.parse(normalizedInput)
-      const minified = JSON.stringify(parsed)
-      setOutput(minified)
-      setInput(minified)
-      setError(null)
-      setIsValid(true)
-    } catch (err) {
-      setError(err.message)
-      setIsValid(false)
-    }
+    if (parsed.status !== 'valid') return
+    setResult({ source: input, text: JSON.stringify(parsed.value) })
   }
 
-  // Clear input
+  // Clear input and output
   const handleClear = () => {
     setInput('')
-    setOutput('')
-    setError(null)
-    setIsValid(null)
+    setResult(null)
   }
 
   // Load a sample into the input
   const handleExample = (value) => {
     setInput(value)
-    setOutput('')
   }
 
-  // Copy to clipboard
-  const handleCopy = async () => {
-    const textToCopy = output || input
+  // Copy the input or the formatted output to the clipboard
+  const handleCopy = async (target) => {
+    const textToCopy = target === 'input' ? input : output
     if (!textToCopy) return
 
     try {
       await navigator.clipboard.writeText(textToCopy)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      setCopied(target)
+      setTimeout(() => setCopied(null), 2000)
     } catch (err) {
       console.error('Failed to copy:', err)
     }
@@ -144,6 +153,7 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
               type="button"
               className="tool-button tool-button-secondary json-example-button"
               onClick={() => handleExample(example.value)}
+              title={`Load example: ${example.label}`}
             >
               {example.label}
             </button>
@@ -158,6 +168,11 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
             className="tool-button"
             onClick={handleFormat}
             disabled={!input.trim() || !isValid}
+            title={
+              isValid
+                ? 'Format: pretty-print the JSON with 2-space indentation'
+                : 'Format: enter valid JSON first'
+            }
           >
             ✨ Format
           </button>
@@ -165,6 +180,11 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
             className="tool-button"
             onClick={handleMinify}
             disabled={!input.trim() || !isValid}
+            title={
+              isValid
+                ? 'Minify: remove all whitespace and line breaks'
+                : 'Minify: enter valid JSON first'
+            }
           >
             🗜️ Minify
           </button>
@@ -172,20 +192,16 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
             className="tool-button tool-button-secondary"
             onClick={handleClear}
             disabled={!input.trim()}
+            title="Clear: empty the input and the output"
           >
             🗑️ Clear
-          </button>
-          <button
-            className="tool-button tool-button-secondary"
-            onClick={handleCopy}
-            disabled={!input.trim()}
-          >
-            {copied ? '✓ Copied!' : '📋 Copy'}
           </button>
         </div>
 
         {isValid === true && (
-          <div className="tool-message tool-message-success">✓ Valid JSON</div>
+          <div className="tool-message tool-message-success">
+            ✓ Valid JSON{parsed.convertedQuotes && ' (single quotes converted to double quotes)'}
+          </div>
         )}
         {isValid === false && error && (
           <div className="tool-message tool-message-error">✗ Error: {error}</div>
@@ -195,9 +211,19 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
       {/* Input / Output side by side on desktop */}
       <div className="json-workspace">
         <div className="json-section json-pane">
-          <label className="tool-label" htmlFor="json-input">
-            Input JSON
-          </label>
+          <div className="json-pane-header">
+            <label className="tool-label" htmlFor="json-input">
+              Input JSON
+            </label>
+            <button
+              className="tool-button tool-button-secondary json-copy-button"
+              onClick={() => handleCopy('input')}
+              disabled={!input.trim()}
+              title="Copy the input JSON to the clipboard"
+            >
+              {copied === 'input' ? '✓ Copied!' : '📋 Copy input'}
+            </button>
+          </div>
           <textarea
             id="json-input"
             className="tool-textarea"
@@ -211,13 +237,41 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
         </div>
 
         <div className="json-section json-pane">
-          <label className="tool-label">Formatted Output</label>
-          <div className="json-output">
-            {output && isValid ? (
-              <pre
-                className={clsx('tool-code', { 'show-line-numbers': showLineNumbers })}
-                dangerouslySetInnerHTML={{ __html: highlightJson(output) }}
-              />
+          <div className="json-pane-header">
+            <span className="tool-label" id="json-output-label">
+              Formatted Output
+            </span>
+            <button
+              className="tool-button tool-button-secondary json-copy-button"
+              onClick={() => handleCopy('output')}
+              disabled={!output}
+              title={
+                !output
+                  ? 'Format or minify the JSON first to copy the output'
+                  : outputIsStale
+                    ? 'Copy the output (outdated: the input changed after it was generated)'
+                    : 'Copy the formatted output to the clipboard'
+              }
+            >
+              {copied === 'output' ? '✓ Copied!' : '📋 Copy output'}
+            </button>
+          </div>
+          <div className="json-output" role="region" aria-labelledby="json-output-label">
+            {output ? (
+              <>
+                {outputIsStale && (
+                  <div className="tool-message tool-message-warning json-output-stale" role="status">
+                    ⚠ Input changed. Click Format or Minify to update.
+                  </div>
+                )}
+                <pre
+                  className={clsx('tool-code', {
+                    'show-line-numbers': showLineNumbers,
+                    'json-output-dimmed': outputIsStale
+                  })}
+                  dangerouslySetInnerHTML={{ __html: highlightJson(output) }}
+                />
+              </>
             ) : (
               <div className="json-output-empty">
                 Click Format or Minify to see the result here.
