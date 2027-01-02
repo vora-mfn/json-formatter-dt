@@ -229,7 +229,6 @@ function JsonFormatter({ code = '', theme = 'light', showLineNumbers = false, re
             className="tool-textarea"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onInput={(e) => setInput(e.target.value)}
             placeholder='Enter JSON here... e.g. {"name": "value", "items": [1, 2, 3]}'
             readOnly={readOnly}
             spellCheck="false"

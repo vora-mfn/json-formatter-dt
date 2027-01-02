@@ -14,6 +14,3 @@ componentRegistry.forEach(async ({ name, component, props }) => {
     console.error(`✗ Failed to register ${name}:`, error)
   }
 })
-
-console.log(`🚀 ${componentRegistry.length} component(s) registered successfully!`)
-
